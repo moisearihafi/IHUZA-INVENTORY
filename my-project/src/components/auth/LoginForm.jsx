@@ -2,24 +2,32 @@
 
 import { useState } from "react"
 import { useAuth } from "../../context/AuthContext"
+import { useNavigate } from "react-router-dom"
 import { Package, Eye, EyeOff } from "lucide-react"
 
-const LoginForm = () => {
+const LoginForm = ({ onSwitchToSignup }) => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const { login } = useAuth()
+  const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
     setError("")
 
+    console.log("Attempting login with:", email, password)
+
     const result = await login(email, password)
 
-    if (!result.success) {
+    if (result.success) {
+      console.log("Login successful, redirecting to dashboard")
+      navigate("/dashboard")
+    } else {
+      console.log("Login failed:", result.error)
       setError(result.error)
     }
 
@@ -102,12 +110,17 @@ const LoginForm = () => {
             </button>
           </div>
 
-          {/* <div className="text-sm text-center text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 p-4 rounded-md">
-            <p className="font-medium mb-2">Demo Accounts:</p>
-            <p>Admin: admin@ihuza.com / admin123</p>
-            <p>Manager: manager@ihuza.com / manager123</p>
-            <p>Staff: staff@ihuza.com / staff123</p>
-          </div> */}
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={onSwitchToSignup}
+              className="text-sm text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
+            >
+              Don't have an account? Sign up
+            </button>
+          </div>
+
+          
         </form>
       </div>
     </div>

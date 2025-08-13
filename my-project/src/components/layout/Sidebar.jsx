@@ -12,7 +12,7 @@ export default function Sidebar({ onClose }) {
   const { isDarkMode } = useDarkMode()
 
   const navItems = [
-    { name: "Dashboard", icon: <Laptop size={18} />, path: "/" },
+    { name: "Dashboard", icon: <Laptop size={18} />, path: "/dashboard" },
     { name: "Users", icon: <Users size={18} />, path: "/users", count: "116" },
     { name: "Products", icon: <Package size={18} />, path: "/products", count: "100" },
     { name: "Assignments", icon: <AlignCenter size={18} />, path: "/assignments", count: "10" },

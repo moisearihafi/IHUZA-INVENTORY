@@ -7,9 +7,9 @@ const Categories = () => {
   const { isDarkMode } = useDarkMode()
 
   const categories = [
-    { id: 1, name: "Laptops", count: 45, description: "Portable computers and notebooks" },
-    { id: 2, name: "Tablets", count: 28, description: "Tablet devices and accessories" },
-    { id: 3, name: "Mobile", count: 27, description: "Smartphones and mobile devices" },
+    { id: 1, name: "Laptops", count: 70, description: "Portable computers and notebooks" },
+    { id: 2, name: "Tablets", count: 40, description: "Tablet devices and accessories" },
+    { id: 3, name: "Mobile", count: 50, description: "Smartphones and mobile devices" },
   ]
 
   return (

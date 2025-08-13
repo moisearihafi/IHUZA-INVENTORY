@@ -2,11 +2,13 @@
 
 import { useAuth } from "../../context/AuthContext"
 import { Navigate, useLocation } from "react-router-dom"
-import LoginForm from "../auth/LoginForm"
+import Auth from "../auth/Auth"
 
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth()
   const location = useLocation()
+
+  console.log("ProtectedRoute: isAuthenticated =", isAuthenticated, "loading =", loading)
 
   if (loading) {
     return (
@@ -17,10 +19,6 @@ const ProtectedRoute = ({ children }) => {
   }
 
   if (!isAuthenticated) {
-    // Only redirect if we're not already on the login page
-    if (location.pathname === "/login") {
-      return <LoginForm />
-    }
     // Redirect to login page, preserving the location they came from
     return <Navigate to="/login" state={{ from: location }} replace />
   }

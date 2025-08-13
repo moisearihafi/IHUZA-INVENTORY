@@ -10,6 +10,7 @@ import QuickActions from "../components/dashboard/QuickActions"
 import { useDarkMode } from "../context/DarkModeContext"
 
 const Dashboard = () => {
+  console.log("Dashboard rendered")
   const { loading } = useInventory()
   const { isDarkMode } = useDarkMode()
 
